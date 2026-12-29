@@ -1,0 +1,51 @@
+﻿# Python virtual environments
+ml_venv/
+venv/
+env/
+lora_env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model files
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+models/
+model_cache/
+.cache/
+.huggingface/
+.ollama/
+
+# Generated embeddings and indexes
+*.faiss
+*.npy
+*.npz
+embeddings/
+indexes/
+
+# Textbook source files
+*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Textbook-derived data (keep local until permission is obtained)
+chunks/
+cleaned_data/
+extracted_data_from_book/
+vector_db/
