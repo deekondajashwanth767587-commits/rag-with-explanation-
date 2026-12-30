@@ -1,0 +1,271 @@
+import { useState } from "react";
+import {
+  ArrowUp,
+  BookOpen,
+  ExternalLink,
+  Moon,
+  Sun,
+  BookMarked,
+  ShieldCheck,
+  Search,
+  Info,
+  RotateCcw,
+} from "lucide-react";
+import "./App.css";
+
+const BOOK_URL =
+  "https://openstax.org/books/anatomy-and-physiology-2e";
+
+const suggestedQuestions = [
+  "What is the structure of a human cell?",
+  "Explain the functions of the skeletal system.",
+  "What are the four primary tissue types?",
+  "How does the cardiovascular system work?",
+];
+
+function App() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [question, setQuestion] = useState("");
+  const [submittedQuestion, setSubmittedQuestion] = useState("");
+  const [showNotice, setShowNotice] = useState(false);
+
+  const submitQuestion = () => {
+    const trimmedQuestion = question.trim();
+
+    if (!trimmedQuestion) return;
+
+    setSubmittedQuestion(trimmedQuestion);
+    setShowNotice(true);
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    submitQuestion();
+  };
+
+  const selectSuggestion = (suggestion: string) => {
+    setQuestion(suggestion);
+    setSubmittedQuestion("");
+    setShowNotice(false);
+  };
+
+  const resetSearch = () => {
+    setQuestion("");
+    setSubmittedQuestion("");
+    setShowNotice(false);
+  };
+
+  return (
+    <main className={`app ${theme}`}>
+      <header className="topbar">
+        <a className="brand" href="/" aria-label="J home">
+          <span className="brand-icon">
+            <BookOpen size={21} strokeWidth={2} />
+          </span>
+          <span>J</span>
+        </a>
+
+        <div className="topbar-right">
+          <a
+            className="book-link"
+            href={BOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Open textbook</span>
+            <ExternalLink size={14} />
+          </a>
+
+          <button
+            className="theme-toggle"
+            onClick={() =>
+              setTheme(theme === "light" ? "dark" : "light")
+            }
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? (
+              <Moon size={18} />
+            ) : (
+              <Sun size={18} />
+            )}
+          </button>
+        </div>
+      </header>
+
+      <section className="main-content">
+        <div className="hero">
+          <div className="book-symbol">
+            <BookMarked size={27} strokeWidth={1.6} />
+          </div>
+
+          <div className="book-label">
+            OPENSTAX TEXTBOOK ASSISTANT
+          </div>
+
+          <h1>Anatomy and Physiology 2e</h1>
+
+          <p className="hero-description">
+            Explore the human body through the concepts and
+            explanations in your textbook.
+          </p>
+
+          <a
+            className="textbook-reference"
+            href={BOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Based on OpenStax · Anatomy and Physiology 2e</span>
+            <ExternalLink size={14} />
+          </a>
+        </div>
+
+        <section className="search-section">
+          <form className="search-box" onSubmit={handleSubmit}>
+            <textarea
+              value={question}
+              onChange={(event) => {
+                setQuestion(event.target.value);
+                setShowNotice(false);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  submitQuestion();
+                }
+              }}
+              placeholder="Ask a question about Anatomy and Physiology..."
+              rows={2}
+              aria-label="Enter your textbook question"
+            />
+
+            <div className="search-bottom">
+              <span className="input-hint">
+                Press Enter to ask · Shift + Enter for a new line
+              </span>
+
+              <button
+                type="submit"
+                className="send-button"
+                disabled={!question.trim()}
+                aria-label="Submit question"
+                title="Submit question"
+              >
+                <ArrowUp size={21} strokeWidth={2.3} />
+              </button>
+            </div>
+          </form>
+
+          <p className="search-caption">
+            Ask questions related to the selected textbook.
+          </p>
+        </section>
+
+        {showNotice && (
+          <section className="response-panel">
+            <div className="response-heading">
+              <div className="response-icon">
+                <Search size={18} />
+              </div>
+              <div>
+                <span className="response-label">YOUR QUESTION</span>
+                <h2>{submittedQuestion}</h2>
+              </div>
+            </div>
+
+            <div className="connection-notice">
+              <Info size={19} />
+              <div>
+                <strong>RAG backend not connected yet</strong>
+                <p>
+                  Your question has been captured by the frontend.
+                  We will connect the Python retrieval system and
+                  Qwen model next, so LLM can retrieve relevant
+                  textbook passages and generate an answer.
+                </p>
+              </div>
+            </div>
+
+            <button className="reset-button" onClick={resetSearch}>
+              <RotateCcw size={15} />
+              Ask another question
+            </button>
+          </section>
+        )}
+
+        {!showNotice && (
+          <section className="suggestions-section">
+            <div className="section-heading">
+              <span>EXPLORE THE TEXTBOOK</span>
+            </div>
+
+            <div className="suggestions-list">
+              {suggestedQuestions.map((suggestion) => (
+                <button
+                  className="suggestion-item"
+                  key={suggestion}
+                  onClick={() => selectSuggestion(suggestion)}
+                >
+                  <span>{suggestion}</span>
+                  <ArrowUp size={16} className="suggestion-arrow" />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="about-section">
+          <div className="about-heading">
+            <Info size={18} />
+            <h2>About this project</h2>
+          </div>
+
+          <p>
+            LLM is a textbook-based learning assistant powered by
+            <strong> Retrieval-Augmented Generation (RAG).</strong>
+            It retrieves relevant information from Anatomy and
+            Physiology 2e and uses that information to generate
+            answers to your questions.
+          </p>
+
+          <p>
+            This application is designed for questions related to
+            the selected textbook. If relevant information cannot
+            be found, it may explain that the question is outside
+            the book&apos;s scope.
+          </p>
+
+          <div className="project-details">
+            <div className="detail-item">
+              <ShieldCheck size={17} />
+              <span>Textbook-grounded responses</span>
+            </div>
+
+            <div className="detail-item">
+              <BookOpen size={17} />
+              <span>OpenStax learning resource</span>
+            </div>
+          </div>
+
+          <a
+            className="original-book-link"
+            href={BOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read the original textbook
+            <ExternalLink size={14} />
+          </a>
+        </section>
+
+        <footer className="footer">
+          <span> · Textbook-based learning</span>
+          <span>Built for educational exploration</span>
+        </footer>
+      </section>
+    </main>
+  );
+}
+
+export default App;
