@@ -329,7 +329,7 @@ Do not add unrelated information.
 
             "options": {
                 "temperature": 0.1,
-                "num_predict": 700,
+                "num_predict": 1000,
                 "num_ctx": 4096
             }
         },
@@ -340,6 +340,8 @@ Do not add unrelated information.
     response.raise_for_status()
 
     result = response.json()
+    print("Ollama finish reason:", result.get("done_reason"))
+    print("Generated tokens:", result.get("eval_count"))
 
     answer = result["message"]["content"]
 

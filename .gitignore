@@ -49,3 +49,6 @@ chunks/
 cleaned_data/
 extracted_data_from_book/
 vector_db/
+
+# Local textbook source material
+book_data/
