@@ -1,4 +1,4 @@
-﻿SLLM — Small Language Model Textbook Assistant
+﻿ Small Language Model Textbook Assistant
 A textbook-focused learning assistant built with Retrieval-Augmented Generation (RAG). The application retrieves relevant textbook passages with BGE embeddings and FAISS, then uses a locally hosted Qwen 2.5 3B model through Ollama to generate an answer grounded in the retrieved context.
 Live website: Open the RAG Textbook Assistant
 
